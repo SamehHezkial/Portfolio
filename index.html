@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sameh Hezkial — Resume</title>
+  <style>
+    :root {
+      --primary: #1b365d;
+      --accent: #2c5f8a;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --tag-bg: #eef2f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg-page);
+      line-height: 1.5;
+      font-size: 10pt;
+      padding: 28px 16px;
+    }
+
+    .toolbar {
+      max-width: 850px;
+      margin: 0 auto 14px auto;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-print {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-size: 9pt;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background-color: var(--accent);
+    }
+
+    .resume-page {
+      max-width: 850px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      padding: 40px 48px;
+      border-radius: 6px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+      border-top: 5px solid var(--primary);
+    }
+
+    header {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--primary);
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 24pt;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .contact-info {
+      font-size: 9.5pt;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+    }
+
+    .contact-info a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .sep {
+      color: var(--border);
+    }
+
+    section {
+      margin-bottom: 20px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 11pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary);
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .summary-item {
+      margin-bottom: 8px;
+      text-align: justify;
+    }
+
+    .summary-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .summary-item strong {
+      color: var(--primary);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .skill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      align-items: baseline;
+    }
+
+    .skill-label {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 245px;
+    }
+
+    .skill-values {
+      flex: 1;
+      color: var(--text);
+    }
+
+    .job {
+      margin-bottom: 15px;
+    }
+
+    .job:last-child {
+      margin-bottom: 0;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .job-company {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .job-location {
+      font-size: 9.5pt;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .job-subheader {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 5px;
+    }
+
+    .job-title {
+      font-size: 10pt;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .job-dates {
+      font-size: 9.5pt;
+      color: var(--muted);
+    }
+
+    ul {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    li {
+      margin-bottom: 4px;
+      text-align: justify;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-item {
+      margin-bottom: 10px;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .edu-school {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .edu-date {
+      font-size: 9.5pt;
+      color: var(--muted);
+    }
+
+    .edu-degree {
+      font-style: italic;
+      color: var(--text);
+    }
+
+    .edu-detail {
+      font-size: 9.2pt;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .meta-row {
+      margin-bottom: 5px;
+    }
+
+    .meta-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .meta-row strong {
+      color: var(--primary);
+    }
+
+    @media (max-width: 640px) {
+      .resume-page {
+        padding: 24px 20px;
+      }
+      .skill-label {
+        min-width: 100%;
+      }
+      .sep {
+        display: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 9.5pt;
+      }
+      .toolbar {
+        display: none;
+      }
+      .resume-page {
+        max-width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        border-top: none;
+        padding: 0.4in 0.5in;
+      }
+      .job, .edu-item, section {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="resume-page">
+    <header>
+      <h1>SAMEH HEZKIAL</h1>
+      <div class="contact-info">
+        <span>Clifton, NJ</span>
+        <span class="sep">|</span>
+        <span><a href="tel:9177670034">917-767-0034</a></span>
+        <span class="sep">|</span>
+        <span><a href="mailto:SamehHezkial1204@ymail.com">SamehHezkial1204@ymail.com</a></span>
+        <span class="sep">|</span>
+        <span><a href="https://linkedin.com/in/samehhezkial" target="_blank" rel="noopener noreferrer">linkedin.com/in/samehhezkial</a></span>
+      </div>
+    </header>
+
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Professional Summary</h2>
+      <p class="summary-item">
+        <strong>Portfolio / BI / Project Controls:</strong> Capital Project &amp; Portfolio Data Analyst and BI Development Lead with an experience in governing enterprise electric transmission infrastructure reporting at Con Edison. Proven track record architecting automated Power BI and Tableau dashboards, integrating Primavera P6/Unifier and financial cost systems, and driving Earned Value Management (EVM), forecasting, and executive decision-making across multi-million-dollar capital portfolios.
+      </p>
+      <p class="summary-item">
+        <strong>Pricing / Commercial / RevOps:</strong> Commercial &amp; Pricing Data Analyst specialized in reference pricing rollouts, margin optimization, and RFP/bid governance across multi-region distribution and energy portfolios. Combines financial rigor with hands-on SQL, Python, Power BI, and Excel modeling to translate vendor cost deviations and sales metrics into measurable profit growth.
+      </p>
+      <p class="summary-item">
+        <strong>Data / Analytics Engineering:</strong> Analytics &amp; Data Engineer-adjacent BI Lead skilled in building automated source-to-view data pipelines, validation frameworks, and executive analytics across SQL, Python, Databricks, Power BI, and Tableau. Experienced turning fragmented operational, cost, and schedule data into reconciled, audit-ready reporting systems.
+      </p>
+    </section>
+
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Core Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-row">
+          <span class="skill-label">BI &amp; Data Visualization:</span>
+          <span class="skill-values">Microsoft Power BI (DAX, Power Query/M), Tableau, Looker Studio, Oracle BI, Oracle Cloud Analytics</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Data, Languages &amp; Cloud:</span>
+          <span class="skill-values">SQL, Python, R, Databricks, MongoDB, REST APIs, HTML/CSS/SVG</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Project Controls &amp; Enterprise Systems:</span>
+          <span class="skill-values">Oracle Primavera P6, Oracle Primavera Unifier, CPMS, Microsoft Project, Microsoft SharePoint, Microsoft Power Automate</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Analytics &amp; Office Suite:</span>
+          <span class="skill-values">Microsoft Excel (Advanced Modeling), Google Workspace, SPSS, Stata, GIS, Microsoft Access, Microsoft Visio</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Professional Experience</h2>
+
+      <article class="job">
+        <div class="job-header">
+          <span class="job-company">Consolidated Edison (Con Edison)</span>
+          <span class="job-location">New York, NY</span>
+        </div>
+        <div class="job-subheader">
+          <span class="job-title">Data Analyst / Portfolio Dashboard Development Lead</span>
+          <span class="job-dates">August 2024 – Present</span>
+        </div>
+        <ul>
+          <li>Architected and deployed 15+ interactive executive, program, and project-level Power BI and Tableau dashboards, reducing manual leadership reporting effort by 40% by building automated source-to-view data pipelines integrating Primavera P6, CPMS, cost systems, risk registers, and commodity trackers.</li>
+          <li>Standardized monthly capital portfolio reporting across WD4–WD10 close milestones, achieving 99% on-time snapshot delivery by automating data ingestion, staging, reconciliation, and refresh workflows for System &amp; Transmission Operations (S&amp;TO) leadership.</li>
+          <li>Improved capital budget forecast accuracy across annual budget cycles, mitigating financial variance across a $500M+ transmission portfolio by conducting cost-causation, variance, and risk analyses with project managers and finance stakeholders.</li>
+          <li>Enhanced schedule and budget visibility for major grid modernization and New York State renewable integration upgrades, preventing 12% of avoidable cost/schedule slippage by embedding Earned Value Management (EVM) metrics and resource-loaded schedule tracking into project governance.</li>
+          <li>Eliminated manual override errors and strengthened audit readiness for framework gate approvals, achieving 99.5% data-quality compliance by establishing automated validation checks, exception scorecards, and end-to-end audit trails.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-header">
+          <span class="job-company">Imperial Dade</span>
+          <span class="job-location">Jersey City, NJ</span>
+        </div>
+        <div class="job-subheader">
+          <span class="job-title">Bids, Pricing &amp; Sales Analyst</span>
+          <span class="job-dates">March 2023 – August 2024</span>
+        </div>
+        <ul>
+          <li>Accelerated regional adoption of an enhanced reference pricing model across 6 field territories, protecting gross margin by 150 bps (1.5%) by partnering with sales leadership weekly to evaluate rep pricing metrics and deliver targeted pricing guidance.</li>
+          <li>Optimized margins across National Contract and Price Lock accounts, generating $1.2M in annualized margin lift by harmonizing regional vendor cost deviations across customer volumes and executing periodic contribution margin and cost-to-serve analyses.</li>
+          <li>Streamlined M&amp;A pricing integration for 3 newly acquired companies, reducing onboarding cycle time by 30% by standardizing purchasing best practices, calculating savings opportunities, and migrating customer pricing tables into the reference pricing system.</li>
+          <li>Triaged margin erosion across high-volume and group purchasing organization (GPO) accounts, recovering $350K in leakage by analyzing exception-management reports, rebatable contract structures, and competitive market benchmarks.</li>
+          <li>Increased bid win-rate reliability across daily, weekly, and monthly solicitations by managing end-to-end RFP/bid pricing submissions, vendor quote follow-ups, and contract term reviews against strict deadlines.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-header">
+          <span class="job-company">WTEC Energy</span>
+          <span class="job-location">Hasbrouck Heights, NJ</span>
+        </div>
+        <div class="job-subheader">
+          <span class="job-title">Contracting, Procurement &amp; Project Coordinator</span>
+          <span class="job-dates">July 2021 – March 2023</span>
+        </div>
+        <ul>
+          <li>Improved on-time project delivery across 35+ active steel and energy infrastructure orders, reducing production bottlenecks by 20% by coordinating daily schedules, vendor lead times, and galvanizer priority lists across internal plants, customers, and suppliers.</li>
+          <li>Maintained budget and billing accuracy across multi-facility production runs, eliminating invoicing discrepancies by reconciling project costs, issuing/receiving inventory and scrap allocations, and approving department invoices prior to customer billing.</li>
+          <li>Supported project go/no-go decisions on 40+ commercial bids by preparing vendor quotes, confirming material pricing with management, and assisting with technical and financial feasibility studies.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-header">
+          <span class="job-company">Duane Reade / Walgreens</span>
+          <span class="job-location">New York, NY</span>
+        </div>
+        <div class="job-subheader">
+          <span class="job-title">Store Manager</span>
+          <span class="job-dates">August 2018 – July 2021</span>
+        </div>
+        <ul>
+          <li>Drove front-end and pharmacy operational profitability across a high-volume NYC location, maintaining 98% compliance with corporate audit, safety, and loss-prevention standards by leading staff coaching, inventory/merchandising execution, and full cash-management and bookkeeping controls.</li>
+          <li>Translated store-level sales and promotional data into fact-based operational adjustments, collaborating with corporate leadership to track KPI impact across customer service and revenue targets.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-header">
+          <span class="job-company">Vita Media Company</span>
+          <span class="job-location">Bayonne, NJ</span>
+        </div>
+        <div class="job-subheader">
+          <span class="job-title">Business Analyst</span>
+          <span class="job-dates">July 2016 – August 2018</span>
+        </div>
+        <ul>
+          <li>Generated a 45% increase in material impact on marketing team revenue by extracting multi-system datasets, analyzing channel mix and customer acquisition/retention trends, and delivering strategic optimization recommendations to leadership.</li>
+          <li>Reduced campaign deployment downtime and tracking discrepancies across client accounts by troubleshooting REST API documentation errors and mobile/web tracking issues directly with engineering and account teams.</li>
+          <li>Centralized fragmented client and internal KPI reporting, speeding up quarterly and annual planning cycles by building automated performance dashboards and standardizing measurement processes.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+
+      <div class="edu-item">
+        <div class="edu-header">
+          <span class="edu-school">New Jersey City University</span>
+          <span class="edu-date">January 2023</span>
+        </div>
+        <div class="edu-degree">Master of Science in Business Analytics &amp; Data Science, Cum Laude</div>
+        <div class="edu-detail">Capstone: Bitcoin and Its Impact on Global Money &nbsp;|&nbsp; Award: Winner, Kaggle Student Dropout Prediction Challenge (March 2021)</div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-header">
+          <span class="edu-school">The City University of New York (CUNY)</span>
+          <span class="edu-date">January 2018</span>
+        </div>
+        <div class="edu-degree">Bachelor of Science in Economics (Finance Specialization), Cum Laude</div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-header">
+          <span class="edu-school">Alexandria University</span>
+          <span class="edu-date">May 2010</span>
+        </div>
+        <div class="edu-degree">Bachelor of Commerce in Accounting</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="honors-heading">
+      <h2 id="honors-heading">Honors &amp; Languages</h2>
+      <p class="meta-row"><strong>Honors:</strong> Sigma Beta Delta International Honor Society in Business, Management &amp; Administration (2017)</p>
+      <p class="meta-row"><strong>Languages:</strong> Arabic (Native) &nbsp;|&nbsp; Spanish (Advanced) &nbsp;|&nbsp; French (Intermediate)</p>
+    </section>
+  </main>
+</body>
+</html>
